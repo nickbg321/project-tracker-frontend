@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react'
 
 type Theme = 'light' | 'dark'
+export type ThemeChoice = Theme | 'auto'
 
 // The class on <html> is the source of truth. The script in index.html sets it before the
 // first paint, from the saved choice or else the system setting.
@@ -17,11 +18,34 @@ export function useTheme() {
   return useSyncExternalStore(subscribe, getTheme)
 }
 
-export function toggleTheme() {
-  const theme = getTheme() === 'dark' ? 'light' : 'dark'
-  root.classList.toggle('dark', theme === 'dark')
+const systemDark = matchMedia('(prefers-color-scheme: dark)')
+let choice = readChoice()
+
+function readChoice(): ThemeChoice {
   try {
-    localStorage.setItem('theme', theme)
+    const saved = localStorage.getItem('theme')
+    if (saved === 'light' || saved === 'dark') return saved
+  } catch {
+    // Storage can be blocked. There is then no saved choice.
+  }
+  return 'auto'
+}
+
+function applyChoice() {
+  root.classList.toggle('dark', choice === 'auto' ? systemDark.matches : choice === 'dark')
+}
+
+systemDark.addEventListener('change', applyChoice)
+
+export const getThemeChoice = () => choice
+
+export function setThemeChoice(next: ThemeChoice) {
+  choice = next
+  applyChoice()
+  try {
+    // Nothing saved means auto, which is how the script in index.html reads it too.
+    if (next === 'auto') localStorage.removeItem('theme')
+    else localStorage.setItem('theme', next)
   } catch {
     // Storage can be blocked. The choice then lasts until the page is reloaded.
   }

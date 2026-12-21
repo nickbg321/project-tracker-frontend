@@ -1,17 +1,41 @@
 import { expect, test } from '@playwright/test'
 
-test('follows the system theme and remembers a different choice', async ({ page }) => {
+test('uses the chosen theme, or follows the system on auto', async ({ page }) => {
   await page.route(
     (url) => url.pathname.startsWith('/api/'),
     (route) => route.abort(),
   )
-  await page.emulateMedia({ colorScheme: 'dark' })
-  await page.goto('/projects')
   const html = page.locator('html')
+  const option = (name: string) => page.getByRole('menuitemradio', { name })
+  const openMenu = () => page.getByRole('button', { name: 'Theme' }).click()
+
+  // Auto is the default and follows the system while the page is open.
+  await page.emulateMedia({ colorScheme: 'light' })
+  await page.goto('/projects')
+  await openMenu()
+  await expect(option('Auto')).toBeChecked()
+  await page.emulateMedia({ colorScheme: 'dark' })
   await expect(html).toHaveClass('dark')
-  await page.getByRole('button', { name: 'Switch between light and dark theme' }).click()
-  await expect(html).not.toHaveClass('dark')
+
+  // A chosen theme stays when the system changes and after a reload, even if it matched the
+  // system when it was chosen.
+  await option('Dark').click()
+  await page.emulateMedia({ colorScheme: 'light' })
+  await expect(html).toHaveClass('dark')
   await page.reload()
+  await expect(html).toHaveClass('dark')
+  await openMenu()
+  await expect(option('Dark')).toBeChecked()
+  await option('Light').click()
+  await expect(html).not.toHaveClass('dark')
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await expect(html).not.toHaveClass('dark')
+
+  // Auto applies the system theme at once and follows it again.
+  await openMenu()
+  await option('Auto').click()
+  await expect(html).toHaveClass('dark')
+  await page.emulateMedia({ colorScheme: 'light' })
   await expect(html).not.toHaveClass('dark')
 })
 

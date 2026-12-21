@@ -1,7 +1,21 @@
 import { Link, Outlet } from '@tanstack/react-router'
-import { MoonIcon, SquareCheckBigIcon, SunIcon } from 'lucide-react'
+import { MonitorIcon, MoonIcon, SquareCheckBigIcon, SunIcon } from 'lucide-react'
+import { useState } from 'react'
 import { Button } from '@/components/ui/button'
-import { toggleTheme } from '@/lib/theme'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
+import { getThemeChoice, setThemeChoice, type ThemeChoice } from '@/lib/theme'
+
+const themeOptions = [
+  { value: 'light', label: 'Light', Icon: SunIcon },
+  { value: 'dark', label: 'Dark', Icon: MoonIcon },
+  { value: 'auto', label: 'Auto', Icon: MonitorIcon },
+] as const
 
 export function Layout() {
   return (
@@ -15,7 +29,7 @@ export function Layout() {
             <SquareCheckBigIcon className="size-5 text-primary" aria-hidden />
             Projects &amp; Tasks
           </Link>
-          <ThemeToggle />
+          <ThemeMenu />
         </div>
       </header>
       <main className="mx-auto max-w-3xl px-4 py-8">
@@ -25,16 +39,31 @@ export function Layout() {
   )
 }
 
-function ThemeToggle() {
+function ThemeMenu() {
+  const [choice, setChoice] = useState(getThemeChoice)
+  const { Icon } = themeOptions.find((option) => option.value === choice)!
+
+  function choose(value: string) {
+    setThemeChoice(value as ThemeChoice)
+    setChoice(value as ThemeChoice)
+  }
+
   return (
-    <Button
-      variant="ghost"
-      size="icon"
-      aria-label="Switch between light and dark theme"
-      onClick={toggleTheme}
-    >
-      <SunIcon className="dark:hidden" />
-      <MoonIcon className="hidden dark:block" />
-    </Button>
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="ghost" size="icon" aria-label="Theme">
+          <Icon />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuRadioGroup value={choice} onValueChange={choose}>
+          {themeOptions.map(({ value, label, Icon }) => (
+            <DropdownMenuRadioItem key={value} value={value}>
+              <Icon /> {label}
+            </DropdownMenuRadioItem>
+          ))}
+        </DropdownMenuRadioGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
   )
 }
