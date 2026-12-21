@@ -9,9 +9,9 @@ server {
     add_header X-Content-Type-Options nosniff;
     add_header X-Frame-Options DENY;
 
-    # The slash after API_URL drops the /api prefix.
+    # Without a slash after API_URL, nginx keeps the /api prefix, which the API expects.
     location /api/ {
-        proxy_pass ${API_URL}/;
+        proxy_pass ${API_URL};
     }
 
     # File names contain a hash of the content, so they can be cached for good.

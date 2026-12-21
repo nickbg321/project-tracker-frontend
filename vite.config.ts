@@ -11,7 +11,6 @@ export default defineConfig(({ mode }) => {
     '/api': {
       target: env.API_URL || 'http://localhost:8080',
       changeOrigin: true,
-      rewrite: (path: string) => path.replace(/^\/api/, ''),
     },
   }
 
