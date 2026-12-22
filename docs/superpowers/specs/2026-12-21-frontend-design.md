@@ -1,6 +1,6 @@
-# Projects and Tasks frontend: design
+# Project Tracker frontend: design
 
-**Intent:** a simple, good-looking web UI for the Projects and Tasks API (`../projects-and-tasks-api`).
+**Intent:** a simple, good-looking web UI for the Project Tracker API (`../project-tracker-api`).
 **Status:** approved in chat, 2026-12-21. The tech choices were delegated to the author.
 
 ## Approaches

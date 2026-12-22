@@ -1,6 +1,6 @@
-# Projects and Tasks frontend
+# Project Tracker frontend
 
-A web UI for the [Projects and Tasks API](../projects-and-tasks-api), built with React, TypeScript, Vite, TanStack
+A web UI for the [Project Tracker API](../project-tracker-api), built with React, TypeScript, Vite, TanStack
 Router and Query, Tailwind and [shadcn/ui](https://ui.shadcn.com).
 
 > **There is no login**, because the API has none. Anyone who can open the app can change everything.
@@ -47,8 +47,8 @@ points at the code that no longer fits.
 ## Production
 
 ```sh
-docker build -t projects-and-tasks-frontend .
-docker run -p 3000:8080 -e API_URL=http://api-host:8080 projects-and-tasks-frontend
+docker build -t project-tracker-frontend .
+docker run -p 3000:8080 -e API_URL=http://api-host:8080 project-tracker-frontend
 ```
 
 `API_URL` is where nginx finds the API, seen from inside the container, without a trailing slash.

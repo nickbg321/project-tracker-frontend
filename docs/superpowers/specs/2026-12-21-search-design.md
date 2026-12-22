@@ -1,6 +1,6 @@
 # Search: design
 
-Covers both `projects-and-tasks-api` and `projects-and-tasks-frontend`.
+Covers both `project-tracker-api` and `project-tracker-frontend`.
 **Status:** approved in chat, 2026-12-21. Items marked † are the author's calls.
 
 **Intent:** find a project, or a task within a project, by typing part of its text. The project list can hold

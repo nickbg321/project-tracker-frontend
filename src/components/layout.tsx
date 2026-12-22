@@ -27,7 +27,7 @@ export function Layout() {
             className="flex items-center gap-2 rounded-md font-semibold outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             <SquareCheckBigIcon className="size-5 text-primary" aria-hidden />
-            Projects &amp; Tasks
+            Project Tracker
           </Link>
           <ThemeMenu />
         </div>
